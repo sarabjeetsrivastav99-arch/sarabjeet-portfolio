@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230A0A0A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='20' fill='%23D62828'%3ES.%3C/text%3E%3C/svg%3E" />
+  <title>Sarabjeet Srivastava — AI Filmmaker, Creative Director &amp; Editor</title>
+  <meta
+    name="description"
+    content="Selected AI filmmaking, creative direction, and video editing portfolio of Sarabjeet Srivastava."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <a href="#work" class="skip-link">Skip to Selected Work</a>
+
+  <!-- Minimal Fixed Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#top" class="wordmark" aria-label="Sarabjeet Srivastava — Home">
+        <span class="wordmark-name">Sarabjeet</span><span class="wordmark-dot" aria-hidden="true">.</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#work" class="nav-link">Work</a>
+        <a href="#tools" class="nav-link">Tools</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="theme-chip"
+          id="themeToggleBtn"
+          aria-pressed="false"
+          aria-label="Switch color theme"
+        >
+          <span class="theme-swatch" aria-hidden="true"></span>
+          <span class="theme-label">White</span>
+        </button>
+
+        <button
+          type="button"
+          class="sound-chip"
+          id="headerSoundBtn"
+          aria-pressed="false"
+          aria-label="Toggle hero reel sound"
+        >
+          <span class="sound-bars" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span class="sound-label">Muted</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-btn"
+          id="mobileMenuBtn"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+          aria-label="Open menu"
+        >
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
+      <a href="#work" class="mobile-nav-link">Work</a>
+      <a href="#tools" class="mobile-nav-link">Tools <span class="mono">09</span></a>
+      <a href="#about" class="mobile-nav-link">About <span class="mono">Bio</span></a>
+      <a href="#contact" class="mobile-nav-link">Contact <span class="mono">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Scroll-Driven Screening Stage -->
+    <section class="hero hero-scroll-track" id="hero" aria-label="Featured screening reel">
+      <div class="hero-sticky" id="heroSticky">
+        <div class="hero-stage" id="heroStage">
+          <!-- Ambient blurred backdrop used when previewing 9:16 reels in hero -->
+          <div class="hero-ambient" id="heroAmbient" aria-hidden="true"></div>
+
+          <!-- Live video / poster frame -->
+          <div class="hero-media-frame" id="heroMediaFrame">
+            <img
+              id="heroPoster"
+              class="hero-poster"
+              src="./assets/drive/posters/mosasu-global-brand-film.jpg"
+              alt="MOSASU Global — Brand Manifesto frame"
+              fetchpriority="high"
+            />
+            <video
+              id="heroVideo"
+              class="hero-video"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              poster="./assets/drive/posters/mosasu-global-brand-film.jpg"
+            ></video>
+          </div>
+
+          <div class="hero-scrim-top" aria-hidden="true"></div>
+          <div class="hero-scrim-bottom" aria-hidden="true"></div>
+          <div class="hero-scrim-side" aria-hidden="true"></div>
+          <div class="hero-scroll-veil" id="heroScrollVeil" aria-hidden="true"></div>
+        </div>
+
+        <!-- Act 2: True 3D Orbital Video Carousel revolving around center text -->
+        <div class="hero-orbit-stage" id="heroOrbitStage" aria-label="3D revolving reel preview">
+          <div class="hero-orbit-scene" id="heroOrbitScene">
+            <div class="hero-orbit-ring" id="heroOrbitRing">
+              <button type="button" class="orbit-card is-landscape" data-hero-open="mosasu-global-brand-film" aria-label="Open MOSASU Global — Brand Manifesto">
+                <img src="./assets/drive/posters/mosasu-global-brand-film.jpg" alt="MOSASU Global — Brand Manifesto" />
+                <video class="orbit-video" muted loop playsinline preload="none" aria-hidden="true"></video>
+                <span class="orbit-meta mono"><span>16:9</span><span>MOSASU Global</span></span>
+              </button>
+
+              <button type="button" class="orbit-card is-portrait" data-hero-open="starclinch-underwater-party" aria-label="Open StarClinch Express — Underwater Party">
+                <img src="./assets/drive/posters/starclinch-underwater-party.jpg" alt="StarClinch Express — Underwater Party" />
+                <video class="orbit-video" muted loop playsinline preload="none" aria-hidden="true"></video>
+                <span class="orbit-meta mono"><span>9:16</span><span>Underwater Party</span></span>
+              </button>
+
+              <button type="button" class="orbit-card is-landscape" data-hero-open="future-city-book-trailer" aria-label="Open Naya Mumbai — AI Book Trailer">
+                <img src="./assets/drive/posters/naya-mumbai-ai-book-trailer.jpg" alt="Naya Mumbai — AI Book Trailer" />
+                <span class="orbit-meta mono"><span>16:9</span><span>Naya Mumbai</span></span>
+              </button>
+
+              <button type="button" class="orbit-card is-portrait" data-hero-open="starclinch-kaise-kiya-hoga" aria-label="Open StarClinch Express — Kaise Kiya Hoga">
+                <img src="./assets/drive/posters/starclinch-kaise-kiya-hoga.jpg" alt="StarClinch Express — Kaise Kiya Hoga" />
+                <video class="orbit-video" muted loop playsinline preload="none" aria-hidden="true"></video>
+                <span class="orbit-meta mono"><span>9:16</span><span>Kaise Kiya Hoga</span></span>
+              </button>
+
+              <button type="button" class="orbit-card is-portrait" data-hero-open="blue-heeler-reel-1" aria-label="Open Blue Heeler — Concrete Studio Edit">
+                <img src="./assets/drive/posters/blue-heeler-concrete-studio-edit.jpg" alt="Blue Heeler — Concrete Studio Edit" />
+                <video class="orbit-video" muted loop playsinline preload="none" aria-hidden="true"></video>
+                <span class="orbit-meta mono"><span>9:16</span><span>Blue Heeler</span></span>
+              </button>
+
+              <button type="button" class="orbit-card is-portrait" data-hero-open="vidysea-teaser" aria-label="Open Vidysea — Brand Teaser">
+                <img src="./assets/drive/posters/vidysea-brand-teaser.jpg" alt="Vidysea — Brand Teaser" />
+                <video class="orbit-video" muted loop playsinline preload="none" aria-hidden="true"></video>
+                <span class="orbit-meta mono"><span>9:16</span><span>Vidysea Teaser</span></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Center Editorial Axis that videos orbit in front of & behind -->
+          <div class="hero-mid-statement" id="heroMidStatement" aria-hidden="true">
+            <p class="hero-mid-kicker mono">
+              <span>AI Direction</span>
+              <span aria-hidden="true">·</span>
+              <span>Motion</span>
+              <span aria-hidden="true">·</span>
+              <span>Editorial</span>
+            </p>
+            <p class="hero-mid-title">
+              Every cut earns<br />
+              <em class="serif-accent">the next frame.</em>
+            </p>
+            <div class="hero-mid-meter mono">
+              <span id="heroFrameCounter">SELECTED REEL</span>
+              <span class="hero-mid-track"><span class="hero-mid-fill" id="heroMidFill"></span></span>
+              <span>SCROLL TO WORK</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Act 1: Opening Personal Introduction & Portrait -->
+        <div class="hero-overlay" id="heroOverlay">
+          <div class="container hero-intro-grid">
+            <div class="hero-copy" id="heroCopy">
+              <p class="hero-eyebrow mono">
+                <span class="tally-dot" aria-hidden="true"></span>
+                <span>AI Filmmaker · Creative Director · Video Editor</span>
+              </p>
+
+              <h1 class="hero-title" id="heroTitle">
+                <span class="hero-title-line hero-title-greeting" id="heroLineOne">Hi, I’m</span>
+                <em class="serif-accent hero-title-line" id="heroLineTwo">Sarabjeet Srivastava.</em>
+              </h1>
+
+              <p class="hero-lead" id="heroLead">
+                I direct AI films, brand manifestos, and editorial reels—combining storytelling, generative tools, and sharp post-production across 16:9 cinema and 9:16 feeds.
+              </p>
+
+              <div class="hero-actions" id="heroActions">
+                <a href="#work" class="btn btn-primary">
+                  <span>Explore Work</span>
+                  <span class="mono" aria-hidden="true">↓</span>
+                </a>
+
+                <a href="#contact" class="btn btn-secondary">
+                  <span>Get in Touch</span>
+                </a>
+
+                <button
+                  type="button"
+                  class="btn btn-ghost"
+                  id="heroMuteBtn"
+                  aria-pressed="false"
+                  aria-label="Toggle background reel sound"
+                >
+                  <svg class="icon-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                    <line x1="23" y1="9" x2="17" y2="15" />
+                    <line x1="17" y1="9" x2="23" y2="15" />
+                  </svg>
+                  <svg class="icon-sound" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                  </svg>
+                  <span id="heroMuteLabel">Sound Off</span>
+                </button>
+              </div>
+            </div>
+
+            <figure class="hero-portrait-card has-reg-marks" id="heroPortraitCard">
+              <span class="reg-mark reg-tl" aria-hidden="true"></span>
+              <span class="reg-mark reg-tr" aria-hidden="true"></span>
+              <span class="reg-mark reg-bl" aria-hidden="true"></span>
+              <span class="reg-mark reg-br" aria-hidden="true"></span>
+              <div class="hero-portrait-frame" id="heroPortraitFrame">
+                <!-- Single chosen portrait (swappable with intro video later via introVideoUrl in js/data.js) -->
+                <img
+                  id="heroPortraitImg"
+                  src="./assets/portrait/sarabjeet-portrait.jpg"
+                  alt="Sarabjeet Srivastava"
+                  class="hero-portrait-img"
+                  style="object-position: 50% 22%;"
+                  fetchpriority="high"
+                />
+
+                <!-- Optional future intro video slot -->
+                <video
+                  id="heroIntroVideo"
+                  class="hero-intro-video"
+                  playsinline
+                  loop
+                  muted
+                  hidden
+                ></video>
+
+                <!-- Native 9:16 vertical reel stage (only shown when a vertical reel is picked in switcher) -->
+                <video
+                  id="heroVerticalVideo"
+                  class="hero-vertical-video"
+                  playsinline
+                  loop
+                  muted
+                  hidden
+                ></video>
+
+                <button type="button" class="hero-back-photos mono" id="heroBackPhotosBtn" hidden>
+                  ← Photo
+                </button>
+
+                <div class="hero-portrait-vignette" aria-hidden="true"></div>
+              </div>
+            </figure>
+          </div>
+
+          <div class="hero-scroll-cue mono" id="heroScrollCue" aria-hidden="true">
+            <span>Scroll to explore</span>
+            <span class="hero-scroll-line"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Classic Swiss Editorial Red Ticker Ribbon -->
+    <div class="swiss-ticker" aria-hidden="true">
+      <div class="swiss-ticker-track mono">
+        <span>AI FILMMAKING</span><i class="ticker-dot"></i>
+        <span>CREATIVE DIRECTION</span><i class="ticker-dot"></i>
+        <span>EDITORIAL REELS</span><i class="ticker-dot"></i>
+        <span>MOTION DESIGN</span><i class="ticker-dot"></i>
+        <span>16:9 CINEMA</span><i class="ticker-dot"></i>
+        <span>9:16 SOCIAL</span><i class="ticker-dot"></i>
+        <span>AI FILMMAKING</span><i class="ticker-dot"></i>
+        <span>CREATIVE DIRECTION</span><i class="ticker-dot"></i>
+        <span>EDITORIAL REELS</span><i class="ticker-dot"></i>
+        <span>MOTION DESIGN</span><i class="ticker-dot"></i>
+        <span>16:9 CINEMA</span><i class="ticker-dot"></i>
+        <span>9:16 SOCIAL</span><i class="ticker-dot"></i>
+      </div>
+    </div>
+
+    <!-- Quiet Facts Strip -->
+    <section class="facts-strip" aria-label="Archive summary">
+      <div class="container">
+        <dl class="facts-grid" id="factsGrid"></dl>
+      </div>
+    </section>
+
+    <!-- Selected Work / Filmography -->
+    <section class="section work-section" id="work" aria-labelledby="workHeading">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker mono">01 / Filmography</p>
+            <h2 class="section-title" id="workHeading">
+              Selected <em class="serif-accent">Work</em>
+            </h2>
+          </div>
+          <p class="section-count mono" id="workCount">Selected Reels &amp; Films</p>
+        </div>
+
+        <div class="work-controls reveal" role="region" aria-label="Filter and view controls">
+          <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Filter works by category"></div>
+
+          <div class="view-toggle" role="group" aria-label="Layout view">
+            <button
+              type="button"
+              class="view-btn is-active"
+              id="viewGridBtn"
+              data-view="grid"
+              aria-pressed="true"
+            >
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <rect x="1" y="1" width="5" height="5" stroke="currentColor" stroke-width="1.3" />
+                <rect x="8" y="1" width="5" height="5" stroke="currentColor" stroke-width="1.3" />
+                <rect x="1" y="8" width="5" height="5" stroke="currentColor" stroke-width="1.3" />
+                <rect x="8" y="8" width="5" height="5" stroke="currentColor" stroke-width="1.3" />
+              </svg>
+              <span>Grid</span>
+            </button>
+            <button
+              type="button"
+              class="view-btn"
+              id="viewIndexBtn"
+              data-view="index"
+              aria-pressed="false"
+            >
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <line x1="1" y1="3" x2="13" y2="3" stroke="currentColor" stroke-width="1.3" />
+                <line x1="1" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="1.3" />
+                <line x1="1" y1="11" x2="13" y2="11" stroke="currentColor" stroke-width="1.3" />
+              </svg>
+              <span>Index</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid View Container -->
+        <div id="gridView" class="work-view">
+          <div id="landscapeBand" class="cinema-band" aria-label="Landscape 16:9 films"></div>
+          <div id="portraitBand" class="reels-band" aria-label="Vertical 9:16 reels"></div>
+        </div>
+
+        <!-- Index View Container (Arcade Edit style) -->
+        <div id="indexView" class="work-view" hidden>
+          <div class="index-header mono" aria-hidden="true">
+            <span>No.</span>
+            <span>Title</span>
+            <span class="col-brand">Brand</span>
+            <span class="col-format">Format</span>
+            <span class="col-duration">Duration</span>
+            <span class="col-source">Source</span>
+          </div>
+          <div id="indexRows" class="index-rows" role="list"></div>
+        </div>
+
+        <p class="empty-state" id="emptyState" hidden>No works match this filter.</p>
+      </div>
+    </section>
+
+    <!-- Dedicated Tools Stage (Floating & Booming Logos) -->
+    <section class="section tools-section" id="tools" aria-labelledby="toolsHeading">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker mono">02 / Toolkit</p>
+            <h2 class="section-title" id="toolsHeading">
+              Crafted with <em class="serif-accent">these tools.</em>
+            </h2>
+          </div>
+          <p class="section-note">From generative frames and voice to color grade, design, and final cut.</p>
+        </div>
+
+        <div class="tools-stage is-free-space" id="toolsStage" aria-label="Interactive floating creative toolkit">
+          <canvas class="tools-burst-canvas" id="toolsBurstCanvas" aria-hidden="true"></canvas>
+          <div class="tools-center-label mono" aria-hidden="true">
+            <span class="tally-dot"></span>
+            <span>MOVE · CLICK TO BURST</span>
+          </div>
+
+          <div class="tools-float-field" id="toolsFloatField">
+            <!-- 1. Adobe Firefly -->
+            <button type="button" class="tool-orb orb-1" style="--float-dur:5.6s;--float-delay:0s;--pop-delay:0.04s" aria-label="Adobe Firefly">
+              <span class="tool-orb-icon adobe-mark">Fi</span>
+              <span class="tool-orb-name">Adobe Firefly</span>
+            </button>
+
+            <!-- 2. HeyGen -->
+            <button type="button" class="tool-orb orb-2" style="--float-dur:6.4s;--float-delay:-1.2s;--pop-delay:0.10s" aria-label="HeyGen">
+              <span class="tool-orb-icon">
+                <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <path d="M10 8.5L27 18L10 27.5V8.5Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+                  <circle cx="28" cy="9" r="3" fill="var(--accent)"/>
+                </svg>
+              </span>
+              <span class="tool-orb-name">HeyGen</span>
+            </button>
+
+            <!-- 3. Google Flow -->
+            <button type="button" class="tool-orb orb-3" style="--float-dur:5.9s;--float-delay:-2.1s;--pop-delay:0.16s" aria-label="Google Flow">
+              <span class="tool-orb-icon">
+                <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <path d="M6 21C10 13 15 13 18 18C21 23 26 23 30 15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+                  <circle cx="9" cy="12" r="2.6" fill="var(--accent)"/>
+                  <circle cx="27" cy="24" r="2.6" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="tool-orb-name">Google Flow</span>
+            </button>
+
+            <!-- 4. Premiere Pro -->
+            <button type="button" class="tool-orb orb-4" style="--float-dur:5.2s;--float-delay:-0.7s;--pop-delay:0.22s" aria-label="Adobe Premiere Pro">
+              <span class="tool-orb-icon adobe-mark">Pr</span>
+              <span class="tool-orb-name">Premiere Pro</span>
+            </button>
+
+            <!-- 5. DaVinci Resolve -->
+            <button type="button" class="tool-orb orb-5" style="--float-dur:6.8s;--float-delay:-3.0s;--pop-delay:0.28s" aria-label="DaVinci Resolve">
+              <span class="tool-orb-icon">
+                <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <circle cx="18" cy="11.5" r="5.2" fill="var(--accent)"/>
+                  <circle cx="12.2" cy="22" r="5.2" stroke="currentColor" stroke-width="2.3"/>
+                  <circle cx="23.8" cy="22" r="5.2" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="tool-orb-name">DaVinci Resolve</span>
+            </button>
+
+            <!-- 6. Photoshop -->
+            <button type="button" class="tool-orb orb-6" style="--float-dur:5.8s;--float-delay:-1.7s;--pop-delay:0.34s" aria-label="Adobe Photoshop">
+              <span class="tool-orb-icon adobe-mark">Ps</span>
+              <span class="tool-orb-name">Photoshop</span>
+            </button>
+
+            <!-- 7. Illustrator -->
+            <button type="button" class="tool-orb orb-7" style="--float-dur:6.2s;--float-delay:-2.5s;--pop-delay:0.40s" aria-label="Adobe Illustrator">
+              <span class="tool-orb-icon adobe-mark">Ai</span>
+              <span class="tool-orb-name">Illustrator</span>
+            </button>
+
+            <!-- 8. Claude -->
+            <button type="button" class="tool-orb orb-8" style="--float-dur:5.4s;--float-delay:-0.9s;--pop-delay:0.46s" aria-label="Claude">
+              <span class="tool-orb-icon">
+                <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <path d="M18 5V31M5 18H31M8.8 8.8L27.2 27.2M27.2 8.8L8.8 27.2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+                  <circle cx="18" cy="18" r="3.4" fill="var(--accent)"/>
+                </svg>
+              </span>
+              <span class="tool-orb-name">Claude</span>
+            </button>
+
+            <!-- 9. ChatGPT -->
+            <button type="button" class="tool-orb orb-9" style="--float-dur:6.1s;--float-delay:-1.9s;--pop-delay:0.52s" aria-label="ChatGPT">
+              <span class="tool-orb-icon">
+                <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <polygon points="18,6 28.4,12 28.4,24 18,30 7.6,24 7.6,12" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/>
+                  <polygon points="18,11.5 23.6,14.8 23.6,21.2 18,24.5 12.4,21.2 12.4,14.8" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round"/>
+                  <circle cx="18" cy="18" r="2.2" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="tool-orb-name">ChatGPT</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Credits -->
+    <section class="section about-section" id="about" aria-labelledby="aboutHeading">
+      <div class="container about-grid">
+        <div class="about-left reveal">
+          <p class="section-kicker mono">03 / Profile</p>
+          <h2 class="section-title" id="aboutHeading">
+            About &amp; <em class="serif-accent">Credits</em>
+          </h2>
+          <div class="about-bio" id="aboutBio"></div>
+
+          <div class="about-meta">
+            <div class="meta-block">
+              <h3 class="meta-label mono">Education</h3>
+              <ul class="meta-list" id="educationList"></ul>
+            </div>
+            <div class="meta-block">
+              <h3 class="meta-label mono">Base &amp; Languages</h3>
+              <p class="meta-line" id="baseLine">Open for freelance &amp; studio collaborations</p>
+              <p class="meta-line muted" id="langLine">English (Fluent) · Hindi (Fluent)</p>
+            </div>
+          </div>
+
+          <div class="about-cta">
+            <a
+              href="https://drive.google.com/file/d/1JHp9axaMSYKzKEWi-aAvX8T5fxDJwVzF/view?usp=drivesdk"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+            >
+              <span>View Resume (Drive)</span>
+              <span class="mono" aria-hidden="true">↗</span>
+            </a>
+            <a
+              href="https://drive.google.com/drive/folders/14MPxhRuM31qZA4azNGwYgPnkIgPtyLep"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost"
+            >
+              <span>Drive Archive</span>
+              <span class="mono" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="about-right reveal">
+          <div class="credits-group">
+            <h3 class="meta-label mono">Experience</h3>
+            <div class="experience-list" id="experienceList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Contact / Booking Footer -->
+  <footer class="site-footer" id="contact" aria-labelledby="contactHeading">
+    <div class="container">
+      <div class="footer-hero reveal">
+        <p class="section-kicker mono">
+          <span class="tally-dot" aria-hidden="true"></span>
+          <span>04 / Booking &amp; Inquiries</span>
+        </p>
+        <h2 class="footer-title" id="contactHeading">
+          Let&rsquo;s cut the <em class="serif-accent">next frame.</em>
+        </h2>
+        <p class="footer-sub" id="footerAvailability">
+          Open for freelance AI films, brand edits &amp; creative roles.
+        </p>
+
+        <div class="footer-email-row">
+          <a href="mailto:sarabjeetsrivastav99@gmail.com" class="footer-email">
+            sarabjeetsrivastav99@gmail.com
+          </a>
+          <button type="button" class="btn btn-primary" id="copyEmailBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span id="copyEmailLabel">Copy Email</span>
+          </button>
+        </div>
+
+        <div class="footer-links mono">
+          <a href="tel:+918076341193">+91 8076341193</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href="https://drive.google.com/drive/folders/14MPxhRuM31qZA4azNGwYgPnkIgPtyLep" target="_blank" rel="noopener noreferrer">
+            Google Drive Archive ↗
+          </a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href="./docs/Sarabjeet-Srivastava-Resume.pdf" target="_blank" rel="noopener noreferrer">
+            Resume PDF ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom mono">
+        <span>© 2026 Sarabjeet Srivastava</span>
+        <button type="button" class="back-top-btn" id="backToTopBtn">Back to Top ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Cursor-Follow Preview Card (Index View Desktop) -->
+  <div class="index-preview" id="indexPreview" aria-hidden="true">
+    <div class="index-preview-media" id="indexPreviewMedia">
+      <img id="indexPreviewImg" alt="" />
+      <video id="indexPreviewVideo" muted loop playsinline preload="none"></video>
+      <div class="index-preview-slate" id="indexPreviewSlate" hidden>
+        <span class="mono" id="indexPreviewSlateCat">Archive</span>
+        <strong id="indexPreviewSlateTitle"></strong>
+      </div>
+    </div>
+    <div class="index-preview-cap mono">
+      <span id="indexPreviewMeta"></span>
+      <span id="indexPreviewBadge"></span>
+    </div>
+  </div>
+
+  <!-- Adaptive Screening Modal -->
+  <div
+    class="modal-backdrop"
+    id="screeningModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    hidden
+  >
+    <div class="modal-shell" id="modalShell">
+      <div class="modal-topbar">
+        <div class="modal-topbar-left mono">
+          <span id="modalIndexLabel">Selected Work</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span id="modalCategoryLabel">Brand Films &amp; Motion</span>
+        </div>
+
+        <div class="modal-topbar-right">
+          <button type="button" class="icon-btn" id="modalPrevBtn" aria-label="Previous film">
+            <span aria-hidden="true">←</span>
+            <span class="hide-sm mono">Prev</span>
+          </button>
+          <button type="button" class="icon-btn" id="modalNextBtn" aria-label="Next film">
+            <span class="hide-sm mono">Next</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="icon-btn icon-btn-close" id="modalCloseBtn" aria-label="Close screening room">
+            <span class="mono hide-sm">Esc</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-body" id="modalBody">
+        <div class="modal-stage-wrap">
+          <div class="modal-stage" id="modalStage">
+            <!-- Local MP4 Player -->
+            <video
+              id="modalVideo"
+              class="modal-video"
+              controls
+              playsinline
+              preload="metadata"
+              hidden
+            ></video>
+
+            <!-- Drive-Only Poster / On-Demand Stream Trigger -->
+            <div class="modal-drive-preview" id="modalDrivePreview" hidden>
+              <img id="modalPosterImg" class="modal-poster-img" alt="" />
+              <div class="modal-slate-plate" id="modalSlatePlate" hidden>
+                <span class="slate-corner tl"></span>
+                <span class="slate-corner tr"></span>
+                <span class="slate-corner bl"></span>
+                <span class="slate-corner br"></span>
+                <p class="mono slate-kicker">Archive Reel · No Poster Frame</p>
+                <p class="slate-title" id="modalSlateTitle"></p>
+                <p class="mono slate-sub" id="modalSlateSub"></p>
+              </div>
+              <div class="modal-drive-scrim">
+                <p class="mono modal-drive-note" id="modalDriveNote">Stored on Google Drive</p>
+                <div class="modal-drive-actions">
+                  <button type="button" class="btn btn-primary" id="modalStreamDriveBtn">
+                    <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                      <path d="M3 1.75L12 7L3 12.25V1.75Z" fill="currentColor" />
+                    </svg>
+                    <span>Stream from Google Drive</span>
+                  </button>
+                  <a
+                    id="modalOpenDriveLink"
+                    class="btn btn-secondary"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>Open in Drive ↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- On-Demand Drive Iframe -->
+            <iframe
+              id="modalDriveIframe"
+              class="modal-iframe"
+              title="Google Drive video preview"
+              allow="autoplay; fullscreen"
+              allowfullscreen
+              hidden
+            ></iframe>
+          </div>
+
+          <div class="modal-player-bar mono" id="modalPlayerBar" hidden>
+            <div class="player-bar-left">
+              <button type="button" class="bar-btn" id="modalPlayToggleBtn">Pause</button>
+              <button type="button" class="bar-btn" id="modalMuteToggleBtn">Sound On</button>
+            </div>
+            <span id="modalTimecode">00:00 / 00:00</span>
+          </div>
+        </div>
+
+        <aside class="modal-info" aria-label="Film details and production credits">
+          <div class="modal-head">
+            <p class="mono modal-client" id="modalClient"></p>
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <p class="modal-note" id="modalNote"></p>
+          </div>
+
+          <dl class="modal-credits" id="modalCredits"></dl>
+
+          <div class="modal-alt-frame" id="modalAltFrame" hidden>
+            <p class="mono meta-label">Alternate Keyframe</p>
+            <div class="alt-frame-row">
+              <button type="button" class="alt-thumb-btn is-active" id="altPrimaryBtn">
+                <img id="altPrimaryImg" alt="Primary frame" />
+                <span class="mono">Frame A</span>
+              </button>
+              <button type="button" class="alt-thumb-btn" id="altSecondaryBtn">
+                <img id="altSecondaryImg" alt="Alternate frame" />
+                <span class="mono">Frame B</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="modal-external">
+            <a
+              id="modalDriveFooterLink"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost"
+            >
+              <span>Source on Google Drive</span>
+              <span class="mono" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <p class="modal-shortcuts mono">
+            <span><kbd>Space</kbd> Play</span>
+            <span><kbd>M</kbd> Mute</span>
+            <span><kbd>←</kbd>/<kbd>→</kbd> Switch</span>
+            <span><kbd>Esc</kbd> Close</span>
+          </p>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Copy Confirmation Toast -->
+  <div class="toast mono" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
